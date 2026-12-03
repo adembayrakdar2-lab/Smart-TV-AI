@@ -10,7 +10,7 @@ jobs:
       - uses: actions/checkout@v5
 
       - name: Extract ZIP
-        run: unzip -o SmartTVAI_AndroidTV_v1.zip
+        run: unzip -o SmartTVAI_AndroidTV_v2_1.zip
 
       - uses: actions/setup-java@v5
         with:
