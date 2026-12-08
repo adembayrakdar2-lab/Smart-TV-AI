@@ -1,35 +1,31 @@
-name: Smart TV AI APK
-
-on: [push, workflow_dispatch]
-
+name: SMART TV AI ULTRA 3.0 APK
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'SmartTVAI_ULTRA_3_0.zip'
+      - '.github/workflows/apk.yml'
 jobs:
   build:
     runs-on: ubuntu-24.04
-
     steps:
       - uses: actions/checkout@v5
-
-      - name: Extract ZIP
-        run: unzip -o SmartTVAI_AndroidTV_v2_1.zip
-
+      - name: Extract source
+        run: unzip -q SmartTVAI_ULTRA_3_0.zip -d ultra-src
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
-
       - name: Install SDK
-        run: |
-          $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platforms;android-35" "build-tools;35.0.0"
-
+        run: $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
       - uses: gradle/actions/setup-gradle@v5
         with:
           gradle-version: '8.9'
-
       - name: Build APK
-        working-directory: SmartTVAI
+        working-directory: ultra-src/SmartTVAI
         run: gradle :app:assembleDebug --no-daemon
-
       - uses: actions/upload-artifact@v6
         with:
-          name: SmartTVAI-APK
-          path: SmartTVAI/app/build/outputs/apk/debug/app-debug.apk
+          name: SmartTVAI-ULTRA-APK
+          path: ultra-src/SmartTVAI/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
