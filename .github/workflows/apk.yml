@@ -1,9 +1,9 @@
-name: SMART TV AI ULTRA 4.0 APK
+name: SMART TV AI ULTRA 4.1 APK
 on:
   workflow_dispatch:
   push:
     paths:
-      - 'SmartTVAI_ULTRA_4_0.zip'
+      - 'SmartTVAI_ULTRA_4_1.zip'
       - '.github/workflows/apk.yml'
 jobs:
   build:
@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - name: Extract source
-        run: unzip -q SmartTVAI_ULTRA_4_0.zip -d ultra-src
+        run: unzip -q SmartTVAI_ULTRA_4_1.zip -d ultra-src
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
